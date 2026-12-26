@@ -179,7 +179,7 @@ A interpretabilidade foi conduzida com `shap.TreeExplainer` sobre uma amostra es
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/<seu-usuario>/deteccao-fraudes-cartao-credito.git
+git clone https://github.com/fernandosvale/deteccao-fraudes-cartao-credito.git
 cd deteccao-fraudes-cartao-credito
 
 # 2. Crie e ative um ambiente virtual (opcional, recomendado)
