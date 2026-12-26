@@ -1,0 +1,29 @@
+# Ambientes virtuais e Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Dados locais (dataset carregado via URL, não versionar)
+*.csv
+*.parquet
+data/
+dados/
+
+# Caches e arquivos temporários
+.pytest_cache/
+.cache/
+*.tmp
+*.temp
+*.log
+
+# Sistema operacional e IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
