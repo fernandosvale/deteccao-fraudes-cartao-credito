@@ -175,7 +175,20 @@ A interpretabilidade foi conduzida com `shap.TreeExplainer` sobre uma amostra es
 
 ---
 
-## 13. Como Executar o Projeto
+## 13. O que Mudou em Relação à Abordagem Original da Expert
+
+Em relação ao roteiro base proposto, foram introduzidas evoluções metodológicas e experimentais para aumentar o rigor estatístico e aproximar o pipeline de boas práticas de Ciência de Dados:
+
+- **Remoção metodológica de duplicatas:** remoção de `1.081` registros idênticos em todas as colunas em uma cópia do DataFrame (`284.807` → `283.726`) para evitar repetição da mesma observação entre treino e teste.
+- **Validação cruzada estratificada + previsões *out-of-fold* (OOF):** toda comparação de modelos, ajuste de hiperparâmetros e análise de limiar foi conduzida em `StratifiedKFold` (5 folds), mantendo o conjunto de teste (`20%`) completamente intocado até a avaliação final única.
+- **Prevenção estrita de *data leakage*:** encapsulamento de `np.log1p` (em `Amount`) e `StandardScaler` dentro de `ColumnTransformer` + `Pipeline` / `imblearn.pipeline.Pipeline`, garantindo que cada fold ajuste suas estatísticas somente nos dados de treinamento.
+- **`GridSearchCV` orientado por `average_precision`:** otimização de hiperparâmetros tanto no **XGBoost** quanto no **Random Forest** usando **Average Precision (AP)** em vez de *recall* isolado, evitando modelos com excesso de falsos positivos — o que revelou empiricamente que `scale_pos_weight=1` superou o peso teórico (`~599`).
+- **Escolha e congelamento do limiar em `0.10`:** em vez de adotar `0.30` ou `0.50` arbitrariamente, o limiar foi analisado em previsões OOF e congelado em **`0.10`** com base no compromisso operacional entre fraudes detectadas e falsos alertas, antes de avaliar o conjunto de teste.
+- **Experimento controlado de balanceamento:** comparação direta de **Dados Originais** vs. **Random Undersampling**, **Random Oversampling** e **SMOTE** sobre os mesmos 5 folds e o mesmo XGBoost otimizado, comprovando que os dados originais com ajuste de limiar entregaram o melhor equilíbrio geral.
+
+---
+
+## 14. Como Executar o Projeto
 
 ```bash
 # 1. Clone o repositório
@@ -200,7 +213,7 @@ jupyter notebook notebooks/deteccao_fraudes_cartao_credito.ipynb
 
 ---
 
-## 14. Limitações e Possíveis Melhorias Futuras
+## 15. Limitações e Possíveis Melhorias Futuras
 
 ### Limitações do Estudo
 - **Anonimização por PCA (`V1`–`V28`):** impede traduzir diretamente as variáveis mais influentes em atributos interpretáveis de negócio (como país, categoria do estabelecimento ou canal de compra).
